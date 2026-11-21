@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://d2xoxyqoem53"]
+[gd_scene load_steps=6 format=3 uid="uid://d2xoxyqoem53"]
 
 [ext_resource type="Script" path="res://scripts/meadow.gd" id="1_meadow"]
 [ext_resource type="PackedScene" uid="uid://bronpgu8g2qot" path="res://scenes/player.tscn" id="2_player"]
 [ext_resource type="PackedScene" uid="uid://ctu886ymhckwd" path="res://scenes/collectible.tscn" id="3_item"]
 [ext_resource type="PackedScene" uid="uid://cg4kwbabavse3" path="res://scenes/exit.tscn" id="4_exit"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/peaceful.ogg" id="5_bgm"]
 
 [node name="Meadow" type="Node2D"]
 script = ExtResource("1_meadow")
@@ -80,3 +81,14 @@ theme_override_font_sizes/font_size = 28
 text = "通关！"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Audio" type="Node" parent="."]
+
+[node name="BGM" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("5_bgm")
+volume_db = -8.0
+bus = &"Master"
+
+[node name="SFX" type="AudioStreamPlayer" parent="Audio"]
+volume_db = -4.0
+bus = &"Master"
