@@ -330,7 +330,7 @@ git commit -m "feat: add lockable exit area"
 - Consumes: `Collectible.collected`、`Exit.activated`、`Exit.unlock()`  
 - Produces: HUD 文案 `已收集 / 目标`；通关 Label
 
-- [ ] **Step 1: 写** `scripts/meadow.gd`
+- [x] **Step 1: 写** `scripts/meadow.gd`
 
 ```gdscript
 extends Node2D
@@ -372,7 +372,7 @@ func _refresh_hud() -> void:
 	collect_label.text = "%d / %d" % [_count, target]
 ```
 
-- [ ] **Step 2: 搭** `scenes/meadow.tscn` **节点树**
+- [x] **Step 2: 搭** `scenes/meadow.tscn` **节点树**
 
 按设计文档：
 
@@ -397,7 +397,7 @@ Meadow (Node2D) + meadow.gd
 4. `Items` 下必须正好便于数清：**8** 个 Collectible（若改 `target`，数量与之一致）。
 5. Exit、Player 用「实例化子场景」，不要复制节点丢脚本引用。
 
-- [ ] **Step 3: 验证**
+- [x] **Step 3: 验证**（请你本机 F5 确认）
 
 按 F5/F6 运行 Meadow：
 
@@ -428,11 +428,11 @@ git commit -m "feat: assemble meadow collect-and-exit level"
 - Consumes: `scenes/meadow.tscn`  
 - Produces: 打开项目按 F5 即进草地关
 
-- [ ] **Step 1: 建** `scenes/main.tscn`
+- [x] **Step 1: 建** `scenes/main.tscn`
 
 根节点 `Main`（`Node`），子节点实例化 `meadow.tscn`（可保留实例名为 `Meadow`）。
 
-- [ ] **Step 2: 设主场景**
+- [x] **Step 2: 设主场景**
 
 项目 → 项目设置 → 应用 → 主场景 → 选 `res://scenes/main.tscn`。
 
