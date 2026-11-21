@@ -225,7 +225,7 @@ git commit -m "feat: add top-down player movement"
 - Consumes: 物理层上带组 `player` 的身体  
 - Produces: 信号 `collected`；拾取后 `queue_free()`
 
-- [ ] **Step 1: 写** `scripts/collectible.gd`
+- [x] **Step 1: 写** `scripts/collectible.gd`
 
 ```gdscript
 extends Area2D
@@ -241,7 +241,7 @@ func _on_body_entered(body: Node2D) -> void:
 		queue_free()
 ```
 
-- [ ] **Step 2: 搭** `scenes/collectible.tscn`
+- [x] **Step 2: 搭** `scenes/collectible.tscn`
 
 根：`Area2D`，命名 `Collectible`  
 子节点：
@@ -251,12 +251,12 @@ func _on_body_entered(body: Node2D) -> void:
 
 确认 `Area2D` 的 **Monitoring** 勾选；Collision 层/掩码能碰到 Player（默认层通常即可；若碰不到，把 Player 与 Collectible 掩码对上）。
 
-- [ ] **Step 3: 验证**
+- [x] **Step 3: 验证**
 
 在临时场景放 Player + 一个 Collectible：走过应消失。  
 （信号是否被监听在 Task 6 验证。）
 
-- [ ] **Step 4: 提交（可选）**
+- [x] **Step 4: 提交（可选）**
 
 ```bash
 git add scripts/collectible.gd scenes/collectible.tscn
@@ -277,7 +277,7 @@ git commit -m "feat: add collectible pickup area"
 - Consumes: `unlock()` 由 Meadow 调用  
 - Produces: 信号 `activated`（玩家进入已解锁出口时）
 
-- [ ] **Step 1: 写** `scripts/exit.gd`
+- [x] **Step 1: 写** `scripts/exit.gd`
 
 ```gdscript
 extends Area2D
@@ -300,7 +300,7 @@ func _on_body_entered(body: Node2D) -> void:
 		activated.emit()
 ```
 
-- [ ] **Step 2: 搭** `scenes/exit.tscn`
+- [x] **Step 2: 搭** `scenes/exit.tscn`
 
 根：`Area2D`，命名 `Exit`  
 子节点：`Sprite2D`（门/路牌/发光地砖一类）+ `CollisionShape2D`。
