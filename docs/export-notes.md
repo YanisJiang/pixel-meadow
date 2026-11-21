@@ -36,7 +36,6 @@ python -m http.server 8080
 - **`build/`** 已在 `.gitignore`，不进仓库；发给朋友时打包整个 `build/windows/` 或 `build/web/` 即可
 - **图标 / 文件信息：** 当前未改 exe 图标与版本资源（`modify_resources=false`，免 rcedit）；要自定义图标再开并配置 rcedit
 
-## 仍建议你本机点一遍
+## 本机验收
 
-- 双击 exe：标题 → 普通关 → Esc → 通关 → 挑战解锁 → 退出
-- Web：点开始后 BGM、暂停、通关
+- [x] 2026-11-21：Windows / Web 流程一切正常（含退出、音频、进度）
