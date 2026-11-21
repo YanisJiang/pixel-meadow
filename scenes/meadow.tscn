@@ -55,6 +55,7 @@ offset_left = 6.0
 offset_top = 6.0
 offset_right = 118.0
 offset_bottom = 42.0
+pivot_offset = Vector2(56, 18)
 texture = ExtResource("6_panel")
 patch_margin_left = 6
 patch_margin_top = 6
@@ -124,12 +125,78 @@ vertical_alignment = 1
 
 [node name="ReplayButton" type="Button" parent="UI/WinPanel"]
 layout_mode = 0
-offset_left = 40.0
-offset_top = 70.0
-offset_right = 180.0
-offset_bottom = 110.0
-theme_override_font_sizes/font_size = 16
+offset_left = 20.0
+offset_top = 64.0
+offset_right = 105.0
+offset_bottom = 100.0
+theme_override_font_sizes/font_size = 14
 text = "再玩一次"
+
+[node name="TitleButton" type="Button" parent="UI/WinPanel"]
+layout_mode = 0
+offset_left = 115.0
+offset_top = 64.0
+offset_right = 200.0
+offset_bottom = 100.0
+theme_override_font_sizes/font_size = 14
+text = "回标题"
+
+[node name="PausePanel" type="NinePatchRect" parent="UI"]
+process_mode = 3
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -120.0
+offset_top = -100.0
+offset_right = 120.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_panel")
+patch_margin_left = 6
+patch_margin_top = 6
+patch_margin_right = 6
+patch_margin_bottom = 6
+
+[node name="PauseTitle" type="Label" parent="UI/PausePanel"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 224.0
+offset_bottom = 48.0
+theme_override_font_sizes/font_size = 22
+text = "暂停"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="UI/PausePanel"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 56.0
+offset_right = 200.0
+offset_bottom = 90.0
+theme_override_font_sizes/font_size = 15
+text = "继续"
+
+[node name="RestartButton" type="Button" parent="UI/PausePanel"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 98.0
+offset_right = 200.0
+offset_bottom = 132.0
+theme_override_font_sizes/font_size = 15
+text = "重新开始"
+
+[node name="TitleButton" type="Button" parent="UI/PausePanel"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 140.0
+offset_right = 200.0
+offset_bottom = 174.0
+theme_override_font_sizes/font_size = 15
+text = "回标题"
 
 [node name="Audio" type="Node" parent="."]
 

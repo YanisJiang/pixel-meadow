@@ -4,18 +4,23 @@ extends Node2D
 @export var map_size: Vector2i = Vector2i(24, 14)
 @export var grass_atlas: Vector2i = Vector2i(1, 0)
 @export var path_atlas: Vector2i = Vector2i(3, 0)
-@export var bgm_volume_db: float = -8.0
 
 @onready var ground: TileMapLayer = $Ground
 @onready var entities: Node2D = $Entities
 @onready var items: Node2D = $Entities/Items
 @onready var exit: Area2D = $Entities/Exit
+@onready var hud_panel: Control = $UI/HudPanel
 @onready var collect_label: Label = $UI/HudPanel/CollectLabel
 @onready var hint_label: Label = $UI/HintLabel
 @onready var win_panel: Control = $UI/WinPanel
 @onready var win_label: Label = $UI/WinPanel/WinLabel
 @onready var replay_button: Button = $UI/WinPanel/ReplayButton
+@onready var title_button: Button = $UI/WinPanel/TitleButton
 @onready var mute_label: Label = $UI/MuteLabel
+@onready var pause_panel: Control = $UI/PausePanel
+@onready var resume_button: Button = $UI/PausePanel/ResumeButton
+@onready var pause_restart_button: Button = $UI/PausePanel/RestartButton
+@onready var pause_title_button: Button = $UI/PausePanel/TitleButton
 @onready var bgm: AudioStreamPlayer = $Audio/BGM
 @onready var sfx: AudioStreamPlayer = $Audio/SFX
 
@@ -28,23 +33,27 @@ const FOOD_TEXTURES: Array[Texture2D] = [
 
 const BGM_PEACEFUL: AudioStream = preload("res://assets/audio/music/peaceful.ogg")
 const BGM_SUNNY: AudioStream = preload("res://assets/audio/music/sunny.ogg")
+const TITLE_SCENE := "res://scenes/title.tscn"
 
 var _count: int = 0
 var _won: bool = false
-var _muted: bool = false
-var _bgm_sunny: bool = false
-var _saved_bgm_db: float = -8.0
-var _saved_sfx_db: float = -4.0
 
 func _ready() -> void:
-	_saved_bgm_db = bgm_volume_db
-	_saved_sfx_db = sfx.volume_db
-	bgm.volume_db = _saved_bgm_db
+	process_mode = Node.PROCESS_MODE_PAUSABLE
+	bgm.process_mode = Node.PROCESS_MODE_ALWAYS
+	$UI.process_mode = Node.PROCESS_MODE_ALWAYS
+	pause_panel.visible = false
+	win_panel.visible = false
+	win_panel.pivot_offset = Vector2(110, 70)
+	_apply_settings_from_autoload()
 	_build_ground()
 	_place_obstacles()
 	_assign_food_icons()
-	win_panel.visible = false
 	replay_button.pressed.connect(_on_replay_pressed)
+	title_button.pressed.connect(_go_title)
+	resume_button.pressed.connect(_set_paused.bind(false))
+	pause_restart_button.pressed.connect(_reload)
+	pause_title_button.pressed.connect(_go_title)
 	_refresh_hud()
 	_refresh_hint()
 	_refresh_mute_label()
@@ -52,9 +61,17 @@ func _ready() -> void:
 		if child.has_signal("collected"):
 			child.collected.connect(_on_collected)
 	exit.activated.connect(_on_exit_activated)
-	_play_bgm(BGM_PEACEFUL)
+	_play_bgm(BGM_SUNNY if Settings.sunny_track else BGM_PEACEFUL)
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		if _won:
+			return
+		_set_paused(not get_tree().paused)
+		get_viewport().set_input_as_handled()
+		return
+	if get_tree().paused:
+		return
 	if event.is_action_pressed("ui_accept") and _won:
 		_reload()
 		return
@@ -71,6 +88,12 @@ func _unhandled_input(event: InputEvent) -> void:
 				_adjust_bgm(2.0)
 			KEY_N:
 				_toggle_bgm_track()
+
+func _apply_settings_from_autoload() -> void:
+	bgm.volume_db = Settings.bgm_db
+	if Settings.muted:
+		bgm.stop()
+	_refresh_mute_label()
 
 func _build_ground() -> void:
 	var texture: Texture2D = preload("res://assets/tiles/tiny-town/tilemap_packed.png")
@@ -93,7 +116,6 @@ func _build_ground() -> void:
 			ground.set_cell(Vector2i(x, y), 0, atlas)
 
 func _place_obstacles() -> void:
-	# 树木：靠边，中间小路保持畅通
 	var tree_cells: Array[Vector2i] = [
 		Vector2i(2, 1), Vector2i(3, 2), Vector2i(8, 1), Vector2i(18, 2), Vector2i(21, 1),
 		Vector2i(1, 10), Vector2i(5, 12), Vector2i(14, 12), Vector2i(20, 11), Vector2i(22, 9),
@@ -105,12 +127,13 @@ func _place_obstacles() -> void:
 		Vector2i(10, 0), Vector2i(11, 0), Vector2i(12, 0), Vector2i(13, 0),
 	]
 	var sign_cells: Array[Vector2i] = [
-		Vector2i(21, 7), # 靠近出口提示
+		Vector2i(21, 7),
 	]
+	# Tiny Town：树约 (1,1)，花草 (4,1)，木栅栏横段约 (8,4)，路牌约 (9,7)
 	var tree_atlas := Vector2i(1, 1)
 	var flower_atlas := Vector2i(4, 1)
-	var fence_atlas := Vector2i(9, 3)
-	var sign_atlas := Vector2i(10, 8)
+	var fence_atlas := Vector2i(8, 4)
+	var sign_atlas := Vector2i(9, 7)
 	for cell in tree_cells:
 		_spawn_static_decor(cell, tree_atlas, true)
 	for cell in flower_cells:
@@ -158,6 +181,7 @@ func _on_collected() -> void:
 		return
 	_count += 1
 	_refresh_hud()
+	_pulse_hud()
 	_refresh_hint()
 	_play_sfx(preload("res://assets/audio/sfx/coin.wav"))
 	if _count >= target:
@@ -168,50 +192,77 @@ func _on_exit_activated() -> void:
 	if _won:
 		return
 	_won = true
+	_set_paused(false)
 	win_panel.visible = true
+	win_panel.scale = Vector2(0.85, 0.85)
+	win_panel.modulate.a = 0.0
+	var tw := create_tween()
+	tw.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tw.tween_property(win_panel, "modulate:a", 1.0, 0.2)
+	tw.parallel().tween_property(win_panel, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	win_label.text = "通关！"
-	hint_label.text = "按 R 或点击按钮再玩一次"
+	hint_label.text = "再玩一次或回标题"
 	_play_sfx(preload("res://assets/audio/sfx/success.wav"))
+
+func _pulse_hud() -> void:
+	hud_panel.scale = Vector2.ONE
+	var tw := create_tween()
+	tw.tween_property(hud_panel, "scale", Vector2(1.08, 1.08), 0.08)
+	tw.tween_property(hud_panel, "scale", Vector2.ONE, 0.12)
 
 func _on_replay_pressed() -> void:
 	_reload()
 
 func _reload() -> void:
+	_set_paused(false)
 	get_tree().reload_current_scene()
+
+func _go_title() -> void:
+	_set_paused(false)
+	get_tree().change_scene_to_file(TITLE_SCENE)
+
+func _set_paused(value: bool) -> void:
+	get_tree().paused = value
+	pause_panel.visible = value
+	if value:
+		resume_button.grab_focus()
 
 func _play_bgm(stream: AudioStream) -> void:
 	bgm.stream = stream
-	if not _muted:
+	bgm.volume_db = Settings.bgm_db
+	if not Settings.muted:
 		bgm.play()
 
 func _play_sfx(stream: AudioStream) -> void:
-	if _muted:
+	if Settings.muted:
 		return
 	sfx.stream = stream
 	sfx.play()
 
 func _toggle_mute() -> void:
-	_muted = not _muted
-	if _muted:
+	Settings.muted = not Settings.muted
+	if Settings.muted:
 		bgm.stop()
-	else:
-		if bgm.stream:
-			bgm.play()
+	elif bgm.stream:
+		bgm.play()
+	Settings.save_to_disk()
 	_refresh_mute_label()
 
 func _adjust_bgm(delta_db: float) -> void:
-	_saved_bgm_db = clampf(_saved_bgm_db + delta_db, -40.0, 0.0)
-	if not _muted:
-		bgm.volume_db = _saved_bgm_db
+	Settings.bgm_db = clampf(Settings.bgm_db + delta_db, -40.0, 0.0)
+	if not Settings.muted:
+		bgm.volume_db = Settings.bgm_db
+	Settings.save_to_disk()
 	_refresh_mute_label()
 
 func _toggle_bgm_track() -> void:
-	_bgm_sunny = not _bgm_sunny
-	var stream := BGM_SUNNY if _bgm_sunny else BGM_PEACEFUL
+	Settings.sunny_track = not Settings.sunny_track
+	var stream := BGM_SUNNY if Settings.sunny_track else BGM_PEACEFUL
 	var pos := bgm.get_playback_position()
 	_play_bgm(stream)
-	if not _muted and bgm.stream.get_length() > pos:
+	if not Settings.muted and bgm.stream and bgm.stream.get_length() > pos:
 		bgm.seek(pos)
+	Settings.save_to_disk()
 	_refresh_mute_label()
 
 func _refresh_hud() -> void:
@@ -223,11 +274,11 @@ func _refresh_hint() -> void:
 	if _count >= target:
 		hint_label.text = "出口已亮起，走过去通关"
 	else:
-		hint_label.text = "收集食物打开出口 · M静音 [ ]音量 N切歌"
+		hint_label.text = "收集食物 · Esc暂停 · M静音 [ ]音量 N切歌"
 
 func _refresh_mute_label() -> void:
-	var track := "Sunny" if _bgm_sunny else "Peaceful"
-	if _muted:
-		mute_label.text = "静音 · 曲目 %s" % track
+	var track := "Sunny" if Settings.sunny_track else "Peaceful"
+	if Settings.muted:
+		mute_label.text = "静音 · %s" % track
 	else:
-		mute_label.text = "BGM %.0fdB · %s" % [_saved_bgm_db, track]
+		mute_label.text = "BGM %.0fdB · %s" % [Settings.bgm_db, track]
