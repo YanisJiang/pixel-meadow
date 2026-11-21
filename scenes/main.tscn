@@ -1,7 +1,12 @@
 [gd_scene load_steps=2 format=3 uid="uid://cpmtt7bnn68jf"]
 
-[ext_resource type="PackedScene" path="res://scenes/meadow.tscn" id="1_meadow"]
+[ext_resource type="PackedScene" uid="uid://cle1cy6pguajy" path="res://scenes/meadow.tscn" id="1_meadow"]
 
 [node name="Main" type="Node"]
 
 [node name="Meadow" parent="." instance=ExtResource("1_meadow")]
+target = null
+map_size = null
+grass_atlas = null
+path_atlas = null
+bgm_volume_db = null
