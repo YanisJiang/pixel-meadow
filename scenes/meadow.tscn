@@ -100,10 +100,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -110.0
-offset_top = -70.0
-offset_right = 110.0
-offset_bottom = 70.0
+offset_left = -130.0
+offset_top = -90.0
+offset_right = 130.0
+offset_bottom = 90.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("6_panel")
@@ -115,30 +115,40 @@ patch_margin_bottom = 6
 [node name="WinLabel" type="Label" parent="UI/WinPanel"]
 layout_mode = 0
 offset_left = 10.0
-offset_top = 16.0
-offset_right = 210.0
-offset_bottom = 56.0
-theme_override_font_sizes/font_size = 26
+offset_top = 12.0
+offset_right = 250.0
+offset_bottom = 48.0
+theme_override_font_sizes/font_size = 22
 text = "通关！"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="NextButton" type="Button" parent="UI/WinPanel"]
+visible = false
+layout_mode = 0
+offset_left = 30.0
+offset_top = 52.0
+offset_right = 230.0
+offset_bottom = 84.0
+theme_override_font_sizes/font_size = 14
+text = "进入挑战关"
+
 [node name="ReplayButton" type="Button" parent="UI/WinPanel"]
 layout_mode = 0
-offset_left = 20.0
-offset_top = 64.0
-offset_right = 105.0
-offset_bottom = 100.0
-theme_override_font_sizes/font_size = 14
+offset_left = 30.0
+offset_top = 90.0
+offset_right = 125.0
+offset_bottom = 122.0
+theme_override_font_sizes/font_size = 13
 text = "再玩一次"
 
 [node name="TitleButton" type="Button" parent="UI/WinPanel"]
 layout_mode = 0
-offset_left = 115.0
-offset_top = 64.0
-offset_right = 200.0
-offset_bottom = 100.0
-theme_override_font_sizes/font_size = 14
+offset_left = 135.0
+offset_top = 90.0
+offset_right = 230.0
+offset_bottom = 122.0
+theme_override_font_sizes/font_size = 13
 text = "回标题"
 
 [node name="PausePanel" type="NinePatchRect" parent="UI"]

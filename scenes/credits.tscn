@@ -1,0 +1,78 @@
+[gd_scene load_steps=3 format=3 uid="uid://ccreditspixelmdw"]
+
+[ext_resource type="Script" path="res://scripts/credits.gd" id="1_credits"]
+[ext_resource type="Texture2D" path="res://assets/ui/kenney-pixel/panel.png" id="2_panel"]
+
+[node name="Credits" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_credits")
+
+[node name="Bg" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.14, 0.22, 0.28, 1)
+
+[node name="Panel" type="NinePatchRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -130.0
+offset_right = 200.0
+offset_bottom = 130.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_panel")
+patch_margin_left = 6
+patch_margin_top = 6
+patch_margin_right = 6
+patch_margin_bottom = 6
+
+[node name="Title" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 14.0
+offset_right = 384.0
+offset_bottom = 46.0
+theme_override_font_sizes/font_size = 22
+text = "致谢 · Credits"
+horizontal_alignment = 1
+
+[node name="Body" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 52.0
+offset_right = 380.0
+offset_bottom = 190.0
+theme_override_font_sizes/font_size = 12
+text = "美术 / 音频均为 CC0（可商用，可不署名）
+
+• Kenney — Tiny Town、Pixel UI Pack
+  https://kenney.nl
+
+• Pixel-boy / AAA — Ninja Adventure Asset Pack
+  https://pixel-boy.itch.io/ninja-adventure-asset-pack
+
+详情见仓库 assets/licenses/"
+autowrap_mode = 3
+
+[node name="BackButton" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 200.0
+offset_right = 280.0
+offset_bottom = 236.0
+theme_override_font_sizes/font_size = 15
+text = "返回标题"

@@ -21,6 +21,11 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.18, 0.35, 0.22, 1)
 
+[node name="Preview" type="Node2D" parent="."]
+position = Vector2(120, 180)
+
+[node name="Sprite2D" type="Sprite2D" parent="Preview"]
+
 [node name="Panel" type="NinePatchRect" parent="."]
 layout_mode = 1
 anchors_preset = 8
@@ -28,10 +33,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -160.0
-offset_top = -120.0
-offset_right = 160.0
-offset_bottom = 120.0
+offset_left = -170.0
+offset_top = -150.0
+offset_right = 170.0
+offset_bottom = 150.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_panel")
@@ -43,38 +48,72 @@ patch_margin_bottom = 6
 [node name="TitleLabel" type="Label" parent="Panel"]
 layout_mode = 0
 offset_left = 16.0
-offset_top = 20.0
-offset_right = 304.0
-offset_bottom = 60.0
+offset_top = 16.0
+offset_right = 324.0
+offset_bottom = 52.0
+pivot_offset = Vector2(154, 18)
 theme_override_font_sizes/font_size = 28
 text = "Pixel Meadow"
+horizontal_alignment = 1
+
+[node name="Version" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 50.0
+offset_right = 324.0
+offset_bottom = 70.0
+theme_override_font_sizes/font_size = 11
+text = "v1.4"
 horizontal_alignment = 1
 
 [node name="Subtitle" type="Label" parent="Panel"]
 layout_mode = 0
 offset_left = 16.0
-offset_top = 64.0
-offset_right = 304.0
-offset_bottom = 100.0
-theme_override_font_sizes/font_size = 13
-text = "收集食物 · 打开出口 · 通关
-WASD 移动 · Esc 暂停 · M 静音"
+offset_top = 72.0
+offset_right = 324.0
+offset_bottom = 110.0
+theme_override_font_sizes/font_size = 12
+text = "收集食物 · 打开出口 · 通关 · WASD/手柄 · Esc 暂停"
 horizontal_alignment = 1
 
 [node name="StartButton" type="Button" parent="Panel"]
 layout_mode = 0
 offset_left = 70.0
-offset_top = 120.0
-offset_right = 250.0
-offset_bottom = 156.0
-theme_override_font_sizes/font_size = 16
-text = "开始游戏"
+offset_top = 118.0
+offset_right = 270.0
+offset_bottom = 150.0
+focus_neighbor_bottom = NodePath("../ChallengeButton")
+theme_override_font_sizes/font_size = 15
+text = "开始游戏（普通）"
+
+[node name="ChallengeButton" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 156.0
+offset_right = 270.0
+offset_bottom = 188.0
+focus_neighbor_top = NodePath("../StartButton")
+focus_neighbor_bottom = NodePath("../CreditsButton")
+theme_override_font_sizes/font_size = 15
+text = "挑战关（12 收集）"
+
+[node name="CreditsButton" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 194.0
+offset_right = 270.0
+offset_bottom = 226.0
+focus_neighbor_top = NodePath("../ChallengeButton")
+focus_neighbor_bottom = NodePath("../QuitButton")
+theme_override_font_sizes/font_size = 15
+text = "致谢"
 
 [node name="QuitButton" type="Button" parent="Panel"]
 layout_mode = 0
 offset_left = 70.0
-offset_top = 168.0
-offset_right = 250.0
-offset_bottom = 204.0
-theme_override_font_sizes/font_size = 16
+offset_top = 232.0
+offset_right = 270.0
+offset_bottom = 264.0
+focus_neighbor_top = NodePath("../CreditsButton")
+theme_override_font_sizes/font_size = 15
 text = "退出"

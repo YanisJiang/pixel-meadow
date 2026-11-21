@@ -5,6 +5,8 @@ const PATH := "user://settings.cfg"
 var muted: bool = false
 var bgm_db: float = -8.0
 var sunny_track: bool = false
+## 1 = 普通关，2 = 挑战关（不写入磁盘，仅本次会话）
+var selected_level: int = 1
 
 func _ready() -> void:
 	load_from_disk()

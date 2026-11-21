@@ -9,12 +9,14 @@ extends Node2D
 @onready var entities: Node2D = $Entities
 @onready var items: Node2D = $Entities/Items
 @onready var exit: Area2D = $Entities/Exit
+@onready var player: Node2D = $Entities/Player
 @onready var hud_panel: Control = $UI/HudPanel
 @onready var collect_label: Label = $UI/HudPanel/CollectLabel
 @onready var hint_label: Label = $UI/HintLabel
 @onready var win_panel: Control = $UI/WinPanel
 @onready var win_label: Label = $UI/WinPanel/WinLabel
 @onready var replay_button: Button = $UI/WinPanel/ReplayButton
+@onready var next_button: Button = $UI/WinPanel/NextButton
 @onready var title_button: Button = $UI/WinPanel/TitleButton
 @onready var mute_label: Label = $UI/MuteLabel
 @onready var pause_panel: Control = $UI/PausePanel
@@ -30,13 +32,15 @@ const FOOD_TEXTURES: Array[Texture2D] = [
 	preload("res://assets/items/ninja-food/Honey.png"),
 	preload("res://assets/items/ninja-food/Fish.png"),
 ]
-
+const COLLECTIBLE_SCENE: PackedScene = preload("res://scenes/collectible.tscn")
 const BGM_PEACEFUL: AudioStream = preload("res://assets/audio/music/peaceful.ogg")
 const BGM_SUNNY: AudioStream = preload("res://assets/audio/music/sunny.ogg")
 const TITLE_SCENE := "res://scenes/title.tscn"
 
 var _count: int = 0
 var _won: bool = false
+var _level: int = 1
+var _bgm_pre_pause_db: float = -8.0
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_PAUSABLE
@@ -44,12 +48,15 @@ func _ready() -> void:
 	$UI.process_mode = Node.PROCESS_MODE_ALWAYS
 	pause_panel.visible = false
 	win_panel.visible = false
-	win_panel.pivot_offset = Vector2(110, 70)
+	win_panel.pivot_offset = Vector2(120, 80)
+	_level = Settings.selected_level
+	_apply_level_config()
 	_apply_settings_from_autoload()
 	_build_ground()
 	_place_obstacles()
 	_assign_food_icons()
 	replay_button.pressed.connect(_on_replay_pressed)
+	next_button.pressed.connect(_on_next_level)
 	title_button.pressed.connect(_go_title)
 	resume_button.pressed.connect(_set_paused.bind(false))
 	pause_restart_button.pressed.connect(_reload)
@@ -57,11 +64,28 @@ func _ready() -> void:
 	_refresh_hud()
 	_refresh_hint()
 	_refresh_mute_label()
-	for child in items.get_children():
-		if child.has_signal("collected"):
-			child.collected.connect(_on_collected)
 	exit.activated.connect(_on_exit_activated)
 	_play_bgm(BGM_SUNNY if Settings.sunny_track else BGM_PEACEFUL)
+
+func _apply_level_config() -> void:
+	next_button.visible = false
+	if _level >= 2:
+		target = 12
+		map_size = Vector2i(28, 16)
+		player.position = Vector2(48, 128)
+		exit.position = Vector2(416, 128)
+		_spawn_extra_collectibles([
+			Vector2(144, 96), Vector2(240, 64), Vector2(336, 160), Vector2(380, 96),
+		])
+	else:
+		target = 8
+		map_size = Vector2i(24, 14)
+
+func _spawn_extra_collectibles(positions: Array) -> void:
+	for pos in positions:
+		var c: Area2D = COLLECTIBLE_SCENE.instantiate()
+		c.position = pos
+		items.add_child(c)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
@@ -126,10 +150,11 @@ func _place_obstacles() -> void:
 	var fence_cells: Array[Vector2i] = [
 		Vector2i(10, 0), Vector2i(11, 0), Vector2i(12, 0), Vector2i(13, 0),
 	]
-	var sign_cells: Array[Vector2i] = [
-		Vector2i(21, 7),
-	]
-	# Tiny Town：树约 (1,1)，花草 (4,1)，木栅栏横段约 (8,4)，路牌约 (9,7)
+	var sign_cells: Array[Vector2i] = [Vector2i(21, 7)]
+	if _level >= 2:
+		tree_cells.append_array([Vector2i(25, 2), Vector2i(26, 12), Vector2i(4, 14)])
+		flower_cells.append_array([Vector2i(22, 6), Vector2i(17, 13)])
+		sign_cells = [Vector2i(25, 8)]
 	var tree_atlas := Vector2i(1, 1)
 	var flower_atlas := Vector2i(4, 1)
 	var fence_atlas := Vector2i(8, 4)
@@ -174,6 +199,8 @@ func _assign_food_icons() -> void:
 		child.set("icon", tex)
 		if child.has_node("Sprite2D"):
 			child.get_node("Sprite2D").texture = tex
+		if not child.collected.is_connected(_on_collected):
+			child.collected.connect(_on_collected)
 		i += 1
 
 func _on_collected() -> void:
@@ -200,8 +227,14 @@ func _on_exit_activated() -> void:
 	tw.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	tw.tween_property(win_panel, "modulate:a", 1.0, 0.2)
 	tw.parallel().tween_property(win_panel, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	win_label.text = "通关！"
-	hint_label.text = "再玩一次或回标题"
+	if _level == 1:
+		win_label.text = "普通关通关！"
+		next_button.visible = true
+		hint_label.text = "可挑战下一关，或回标题"
+	else:
+		win_label.text = "挑战通关！"
+		next_button.visible = false
+		hint_label.text = "再玩一次或回标题"
 	_play_sfx(preload("res://assets/audio/sfx/success.wav"))
 
 func _pulse_hud() -> void:
@@ -213,6 +246,11 @@ func _pulse_hud() -> void:
 func _on_replay_pressed() -> void:
 	_reload()
 
+func _on_next_level() -> void:
+	Settings.selected_level = 2
+	_set_paused(false)
+	get_tree().change_scene_to_file("res://scenes/main.tscn")
+
 func _reload() -> void:
 	_set_paused(false)
 	get_tree().reload_current_scene()
@@ -222,6 +260,12 @@ func _go_title() -> void:
 	get_tree().change_scene_to_file(TITLE_SCENE)
 
 func _set_paused(value: bool) -> void:
+	if value:
+		_bgm_pre_pause_db = bgm.volume_db
+		bgm.volume_db = minf(_bgm_pre_pause_db - 6.0, _bgm_pre_pause_db)
+	else:
+		if not Settings.muted:
+			bgm.volume_db = Settings.bgm_db
 	get_tree().paused = value
 	pause_panel.visible = value
 	if value:
@@ -266,7 +310,8 @@ func _toggle_bgm_track() -> void:
 	_refresh_mute_label()
 
 func _refresh_hud() -> void:
-	collect_label.text = "%d / %d" % [_count, target]
+	var tag := "挑战" if _level >= 2 else "普通"
+	collect_label.text = "%s %d/%d" % [tag, _count, target]
 
 func _refresh_hint() -> void:
 	if _won:

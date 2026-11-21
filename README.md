@@ -12,9 +12,9 @@ Godot 4.4 顶视角像素小品：在草地里收集食物，打开出口通关�
 ## 怎么玩
 
 1. 运行项目（主场景为标题）
-2. **开始游戏** 进入草地关
-3. **WASD / 方向键** 移动，捡齐 8 个食物
-4. 出口亮起后走进去通关
+2. **开始游戏（普通）** 收集 8 个，或 **挑战关** 收集 12 个
+3. **WASD / 方向键 / 手柄** 移动
+4. 出口亮起后走进去通关；普通关通关后可进挑战关
 
 ### 快捷键
 
@@ -28,11 +28,14 @@ Godot 4.4 顶视角像素小品：在草地里收集食物，打开出口通关�
 
 音频偏好会写入 `user://settings.cfg`。
 
+标题页可打开 **致谢**。Web 导出时「退出」按钮会隐藏。
+
 ## 工程结构（简）
 
 - `scenes/title.tscn` — 标题
+- `scenes/credits.tscn` — 致谢
 - `scenes/main.tscn` — 进关入口（实例化 Meadow）
-- `scenes/meadow.tscn` — 关卡
+- `scenes/meadow.tscn` — 关卡（`Settings.selected_level` 切换普通/挑战）
 - `assets/` — 图、音、许可记录
 - `docs/superpowers/` — 设计与计划文档
 
