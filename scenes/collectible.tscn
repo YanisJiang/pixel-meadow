@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://ctu886ymhckwd"]
+
+[ext_resource type="Script" uid="uid://bvxqu0o3raew4" path="res://scripts/collectible.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bqmvf37uodq4a" path="res://assets/items/kenney_tiny-farm/tilemap_packed.png" id="2_1pg6c"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_61c27"]
+size = Vector2(10, 9)
+
+[node name="Collectible" type="Area2D"]
+script = ExtResource("1_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_1pg6c")
+region_enabled = true
+region_rect = Rect2(112, 0, 16, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -1.5)
+shape = SubResource("RectangleShape2D_61c27")

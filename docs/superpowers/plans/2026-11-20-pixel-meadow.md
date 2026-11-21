@@ -41,31 +41,33 @@
 ### Task 1: 资源目录、Kenney 下载与许可记录
 
 **Files:**
+
 - Create: `assets/tiles/`、`assets/characters/`、`assets/items/`、`assets/ui/`、`assets/audio/`、`assets/licenses/`
 - Create: `assets/licenses/kenney.md`
 - Create: 将下载的 PNG 拷入对应子目录（具体文件名以你下载的包为准，见步骤）
 
 **Interfaces:**
+
 - Consumes: 无
 - Produces: 项目内可引用的精灵路径；许可文档
 
-- [ ] **Step 1: 创建目录**
+- [x] **Step 1: 创建目录**
 
 在项目根（`D:\Workspace\pixel-meadow`）建好上表中的 `assets/` 子目录。
 
-- [ ] **Step 2: 下载 Kenney 包**
+- [x] **Step 2: 下载 Kenney 包**
 
-1. 打开 https://kenney.nl/assets  
-2. 下载并解压（建议优先）：  
+1. 打开 https://kenney.nl/assets
+2. 下载并解压（建议优先）：
    - **Tiny Town**（顶视角地块/装饰）  
-   - 若角色不足，再下 **Roguelike RPG Pack** 或同站其它顶视角角色包  
-3. 从包中挑出并复制到项目（保持文件名清晰即可）：  
+   - 若角色不足，再下 **Roguelike RPG Pack** 或同站其它顶视角角色包
+3. 从包中挑出并复制到项目（保持文件名清晰即可）：
    - 草地/泥土等图块 → `assets/tiles/`  
    - 玩家顶视角精灵（至少一张；有四向更好）→ `assets/characters/`  
-   - 果实/宝石/苹果一类小图标 → `assets/items/`  
+   - 果实/宝石/苹果一类小图标 → `assets/items/`
 4. **不要**混入非 Kenney、非 CC0 的素材。
 
-- [ ] **Step 3: 写许可记录**
+- [x] **Step 3: 写许可记录**
 
 创建 `assets/licenses/kenney.md`，内容示例（按你实际下载修改包名与日期）：
 
@@ -80,17 +82,17 @@
 - 说明：本项目仅使用上述包中的文件，未修改许可条款。
 ```
 
-- [ ] **Step 4: Godot 中设置像素导入**
+- [x] **Step 4: Godot 中设置像素导入**
 
 对每个用到的 PNG：在 Godot 文件系统中选中 → Import → **Filter = Off** → Reimport。  
 （可多选后批量改。）
 
-- [ ] **Step 5: 验证**
+- [x] **Step 5: 验证**
 
 - `assets/` 下各子目录非空（至少 tiles / characters / items / licenses）  
 - 在编辑器里预览一张图，放大后像素块清晰、无模糊滤波  
 
-- [ ] **Step 6: 提交（可选，你本地决定是否 commit）**
+- [x] **Step 6: 提交（可选，你本地决定是否 commit）**
 
 ```bash
 git add assets
@@ -102,13 +104,15 @@ git commit -m "chore: add CC0 Kenney assets and license notes"
 ### Task 2: 项目设置（输入、显示、主场景占位）
 
 **Files:**
+
 - Modify: `project.godot`
 
 **Interfaces:**
+
 - Consumes: 无  
 - Produces: 动作名 `move_left` / `move_right` / `move_up` / `move_down`
 
-- [ ] **Step 1: 配置输入映射**
+- [x] **Step 1: 配置输入映射**
 
 项目 → 项目设置 → 输入映射，添加：
 
@@ -121,7 +125,7 @@ git commit -m "chore: add CC0 Kenney assets and license notes"
 
 （也可用文本编辑 `project.godot` 的 `[input]` 段；优先用编辑器 UI，避免格式错误。）
 
-- [ ] **Step 2: 像素友好窗口（推荐）**
+- [x] **Step 2: 像素友好窗口（推荐）**
 
 项目设置 → 显示 → 窗口，建议：
 
@@ -130,11 +134,11 @@ git commit -m "chore: add CC0 Kenney assets and license notes"
 - 拉伸宽高比：`keep`  
 - 拉伸缩放模式：`integer`（若 4.4 有该选项则打开，便于整数倍放大）
 
-- [ ] **Step 3: 验证**
+- [x] **Step 3: 验证**
 
 运行空场景或任意临时场景，在「项目设置 → 输入映射」能看到四个 `move_*` 动作。
 
-- [ ] **Step 4: 提交（可选）**
+- [x] **Step 4: 提交（可选）**
 
 ```bash
 git add project.godot
@@ -146,14 +150,16 @@ git commit -m "chore: configure input map and pixel-friendly window"
 ### Task 3: 玩家场景与移动
 
 **Files:**
+
 - Create: `scripts/player.gd`
 - Create: `scenes/player.tscn`
 
 **Interfaces:**
+
 - Consumes: `move_*` 输入动作  
 - Produces: 可实例化的 `Player`（`CharacterBody2D`），组名建议 `player`（供收集物检测）
 
-- [ ] **Step 1: 写 `scripts/player.gd`**
+- [x] **Step 1: 写** `scripts/player.gd`
 
 ```gdscript
 extends CharacterBody2D
@@ -176,29 +182,29 @@ func _update_facing(dir: Vector2) -> void:
 		sprite.flip_h = dir.x < 0.0
 ```
 
-- [ ] **Step 2: 搭 `scenes/player.tscn`**
+- [x] **Step 2: 搭** `scenes/player.tscn`
 
 根节点：`CharacterBody2D`，命名 `Player`  
 子节点：
 
-1. `Sprite2D` — Texture 设为 `assets/characters/` 下玩家图；居中偏移按美术调整  
+1. `Sprite2D` — Texture 设为 `assets/characters/` 下玩家图；居中偏移按美术调整
 2. `CollisionShape2D` — `RectangleShape2D` 或 `CircleShape2D`，大小约贴合脚底（小于整张图）
 
-选中根节点 → Node → Groups → 添加组 **`player`**。
+选中根节点 → Node → Groups → 添加组 `player`。
 
-- [ ] **Step 3: 临时验证场景**
+- [x] **Step 3: 临时验证场景**
 
 新建临时 `scenes/_player_test.tscn`：放一个 `Player` 实例 + 纯色背景。设为临时主场景或直接运行该场景（F6）。
 
-- [ ] **Step 4: 验证**
+- [x] **Step 4: 验证**
 
 - WASD / 方向键可四向移动  
 - 左右移动时 `flip_h` 变化  
-- 像素不发糊  
+- 像素不发糊
 
 通过后可删 `_player_test.tscn`，或留着不提交。
 
-- [ ] **Step 5: 提交（可选）**
+- [x] **Step 5: 提交（可选）**
 
 ```bash
 git add scripts/player.gd scenes/player.tscn
@@ -210,14 +216,16 @@ git commit -m "feat: add top-down player movement"
 ### Task 4: 收集物
 
 **Files:**
+
 - Create: `scripts/collectible.gd`
 - Create: `scenes/collectible.tscn`
 
 **Interfaces:**
+
 - Consumes: 物理层上带组 `player` 的身体  
 - Produces: 信号 `collected`；拾取后 `queue_free()`
 
-- [ ] **Step 1: 写 `scripts/collectible.gd`**
+- [ ] **Step 1: 写** `scripts/collectible.gd`
 
 ```gdscript
 extends Area2D
@@ -233,12 +241,12 @@ func _on_body_entered(body: Node2D) -> void:
 		queue_free()
 ```
 
-- [ ] **Step 2: 搭 `scenes/collectible.tscn`**
+- [ ] **Step 2: 搭** `scenes/collectible.tscn`
 
 根：`Area2D`，命名 `Collectible`  
 子节点：
 
-1. `Sprite2D` — `assets/items/` 下果实/宝石  
+1. `Sprite2D` — `assets/items/` 下果实/宝石
 2. `CollisionShape2D` — 圆形或矩形，覆盖精灵
 
 确认 `Area2D` 的 **Monitoring** 勾选；Collision 层/掩码能碰到 Player（默认层通常即可；若碰不到，把 Player 与 Collectible 掩码对上）。
@@ -260,14 +268,16 @@ git commit -m "feat: add collectible pickup area"
 ### Task 5: 出口
 
 **Files:**
+
 - Create: `scripts/exit.gd`
 - Create: `scenes/exit.tscn`
 
 **Interfaces:**
+
 - Consumes: `unlock()` 由 Meadow 调用  
 - Produces: 信号 `activated`（玩家进入已解锁出口时）
 
-- [ ] **Step 1: 写 `scripts/exit.gd`**
+- [ ] **Step 1: 写** `scripts/exit.gd`
 
 ```gdscript
 extends Area2D
@@ -290,7 +300,7 @@ func _on_body_entered(body: Node2D) -> void:
 		activated.emit()
 ```
 
-- [ ] **Step 2: 搭 `scenes/exit.tscn`**
+- [ ] **Step 2: 搭** `scenes/exit.tscn`
 
 根：`Area2D`，命名 `Exit`  
 子节点：`Sprite2D`（门/路牌/发光地砖一类）+ `CollisionShape2D`。
@@ -311,14 +321,16 @@ git commit -m "feat: add lockable exit area"
 ### Task 6: 草地关卡 Meadow（图块 + 逻辑接线）
 
 **Files:**
+
 - Create: `scripts/meadow.gd`
 - Create: `scenes/meadow.tscn`
 
 **Interfaces:**
+
 - Consumes: `Collectible.collected`、`Exit.activated`、`Exit.unlock()`  
 - Produces: HUD 文案 `已收集 / 目标`；通关 Label
 
-- [ ] **Step 1: 写 `scripts/meadow.gd`**
+- [ ] **Step 1: 写** `scripts/meadow.gd`
 
 ```gdscript
 extends Node2D
@@ -360,7 +372,7 @@ func _refresh_hud() -> void:
 	collect_label.text = "%d / %d" % [_count, target]
 ```
 
-- [ ] **Step 2: 搭 `scenes/meadow.tscn` 节点树**
+- [ ] **Step 2: 搭** `scenes/meadow.tscn` **节点树**
 
 按设计文档：
 
@@ -379,21 +391,21 @@ Meadow (Node2D) + meadow.gd
 
 说明（Godot 4.4）：
 
-1. 用 **TileSet** 把 `assets/tiles/` 做成图块集，赋给 `Ground`。  
-2. 画一块约可走 20–40 秒的小地图；树/石要么画在 Obstacles 并加物理层，要么单独 `StaticBody2D`。  
-3. 根节点或实体父节点开启 **Y Sort Enabled**（需要遮挡时）。  
-4. `Items` 下必须正好便于数清：**8** 个 Collectible（若改 `target`，数量与之一致）。  
+1. 用 **TileSet** 把 `assets/tiles/` 做成图块集，赋给 `Ground`。
+2. 画一块约可走 20–40 秒的小地图；树/石要么画在 Obstacles 并加物理层，要么单独 `StaticBody2D`。
+3. 根节点或实体父节点开启 **Y Sort Enabled**（需要遮挡时）。
+4. `Items` 下必须正好便于数清：**8** 个 Collectible（若改 `target`，数量与之一致）。
 5. Exit、Player 用「实例化子场景」，不要复制节点丢脚本引用。
 
 - [ ] **Step 3: 验证**
 
 按 F5/F6 运行 Meadow：
 
-1. HUD 显示 `0 / 8`  
-2. 捡 1 个 → `1 / 8`，该物消失  
-3. 捡满 8 个 → 出口出现  
-4. 走进出口 → 显示「通关！」  
-5. 树/石挡住移动（若已做碰撞）  
+1. HUD 显示 `0 / 8`
+2. 捡 1 个 → `1 / 8`，该物消失
+3. 捡满 8 个 → 出口出现
+4. 走进出口 → 显示「通关！」
+5. 树/石挡住移动（若已做碰撞）
 
 - [ ] **Step 4: 提交（可选）**
 
@@ -407,14 +419,16 @@ git commit -m "feat: assemble meadow collect-and-exit level"
 ### Task 7: 入口 Main 与项目主场景
 
 **Files:**
+
 - Create: `scenes/main.tscn`
 - Modify: `project.godot`（主场景路径）
 
 **Interfaces:**
+
 - Consumes: `scenes/meadow.tscn`  
 - Produces: 打开项目按 F5 即进草地关
 
-- [ ] **Step 1: 建 `scenes/main.tscn`**
+- [ ] **Step 1: 建** `scenes/main.tscn`
 
 根节点 `Main`（`Node`），子节点实例化 `meadow.tscn`（可保留实例名为 `Meadow`）。
 
@@ -442,16 +456,18 @@ git commit -m "feat: set main scene entry for pixel-meadow"
 ### Task 8（可选）: 音效与小打磨
 
 **Files:**
+
 - Modify: `assets/audio/`、`assets/licenses/kenney.md`  
 - Modify: `scripts/meadow.gd` 或 `collectible.gd`（播音效用）
 
 **Interfaces:**
+
 - Consumes: CC0 短音效  
 - Produces: 拾取/通关反馈（非必须）
 
 - [ ] **Step 1:** 从 Kenney 音频包拷贝 1–2 个短音效到 `assets/audio/`，更新 `kenney.md`。  
 - [ ] **Step 2:** 在 `Collectible` 或 `Meadow` 上加 `AudioStreamPlayer`，于 `_on_collected` / `_on_exit_activated` 播放。  
-- [ ] **Step 3:** 再跑通一局确认无报错。  
+- [ ] **Step 3:** 再跑通一局确认无报错。
 
 ---
 
@@ -478,7 +494,7 @@ git commit -m "feat: set main scene entry for pixel-meadow"
 
 若改由我在本对话里代做，可选：
 
-1. **Subagent-Driven（推荐）** — 每任务开新子代理，任务间复查  
-2. **Inline Execution** — 本会话按计划连续做，设检查点  
+1. **Subagent-Driven（推荐）** — 每任务开新子代理，任务间复查
+2. **Inline Execution** — 本会话按计划连续做，设检查点
 
 需要我代做时告诉我选 1 还是 2；自己做则按文档推进即可。
