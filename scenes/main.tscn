@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://dx6y22qoem53"]
+[gd_scene load_steps=2 format=3 uid="uid://cpmtt7bnn68jf"]
 
-[ext_resource type="PackedScene" uid="uid://bqmeadow000001" path="res://scenes/meadow.tscn" id="1_meadow"]
+[ext_resource type="PackedScene" path="res://scenes/meadow.tscn" id="1_meadow"]
 
 [node name="Main" type="Node"]
 

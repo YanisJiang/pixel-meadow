@@ -1,11 +1,11 @@
-[gd_scene load_steps=7 format=3 uid="uid://d2xoxyqoem53"]
+[gd_scene load_steps=7 format=3 uid="uid://cle1cy6pguajy"]
 
-[ext_resource type="Script" path="res://scripts/meadow.gd" id="1_meadow"]
+[ext_resource type="Script" uid="uid://3x7f1ovx6uvo" path="res://scripts/meadow.gd" id="1_meadow"]
 [ext_resource type="PackedScene" uid="uid://bronpgu8g2qot" path="res://scenes/player.tscn" id="2_player"]
 [ext_resource type="PackedScene" uid="uid://ctu886ymhckwd" path="res://scenes/collectible.tscn" id="3_item"]
 [ext_resource type="PackedScene" uid="uid://cg4kwbabavse3" path="res://scenes/exit.tscn" id="4_exit"]
-[ext_resource type="AudioStream" path="res://assets/audio/music/peaceful.ogg" id="5_bgm"]
-[ext_resource type="Texture2D" path="res://assets/ui/kenney-pixel/panel.png" id="6_panel"]
+[ext_resource type="AudioStream" uid="uid://b84wn8iwidv50" path="res://assets/audio/music/peaceful.ogg" id="5_bgm"]
+[ext_resource type="Texture2D" uid="uid://dxs65e3yikcjy" path="res://assets/ui/kenney-pixel/panel.png" id="6_panel"]
 
 [node name="Meadow" type="Node2D"]
 script = ExtResource("1_meadow")
@@ -136,8 +136,6 @@ text = "再玩一次"
 [node name="BGM" type="AudioStreamPlayer" parent="Audio"]
 stream = ExtResource("5_bgm")
 volume_db = -8.0
-bus = &"Master"
 
 [node name="SFX" type="AudioStreamPlayer" parent="Audio"]
 volume_db = -4.0
-bus = &"Master"
