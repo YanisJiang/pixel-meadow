@@ -1,10 +1,11 @@
-[gd_scene load_steps=6 format=3 uid="uid://d2xoxyqoem53"]
+[gd_scene load_steps=7 format=3 uid="uid://d2xoxyqoem53"]
 
 [ext_resource type="Script" path="res://scripts/meadow.gd" id="1_meadow"]
 [ext_resource type="PackedScene" uid="uid://bronpgu8g2qot" path="res://scenes/player.tscn" id="2_player"]
 [ext_resource type="PackedScene" uid="uid://ctu886ymhckwd" path="res://scenes/collectible.tscn" id="3_item"]
 [ext_resource type="PackedScene" uid="uid://cg4kwbabavse3" path="res://scenes/exit.tscn" id="4_exit"]
 [ext_resource type="AudioStream" path="res://assets/audio/music/peaceful.ogg" id="5_bgm"]
+[ext_resource type="Texture2D" path="res://assets/ui/kenney-pixel/panel.png" id="6_panel"]
 
 [node name="Meadow" type="Node2D"]
 script = ExtResource("1_meadow")
@@ -49,38 +50,86 @@ position = Vector2(320, 176)
 
 [node name="UI" type="CanvasLayer" parent="."]
 
-[node name="CollectLabel" type="Label" parent="UI"]
-offset_left = 8.0
-offset_top = 8.0
-offset_right = 120.0
-offset_bottom = 32.0
+[node name="HudPanel" type="NinePatchRect" parent="UI"]
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 118.0
+offset_bottom = 42.0
+texture = ExtResource("6_panel")
+patch_margin_left = 6
+patch_margin_top = 6
+patch_margin_right = 6
+patch_margin_bottom = 6
+
+[node name="CollectLabel" type="Label" parent="UI/HudPanel"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 6.0
+offset_right = 100.0
+offset_bottom = 30.0
 theme_override_font_sizes/font_size = 16
 text = "0 / 8"
+vertical_alignment = 1
 
 [node name="HintLabel" type="Label" parent="UI"]
 offset_left = 8.0
-offset_top = 32.0
-offset_right = 320.0
-offset_bottom = 56.0
-theme_override_font_sizes/font_size = 14
-text = "收集食物打开出口"
+offset_top = 48.0
+offset_right = 420.0
+offset_bottom = 72.0
+theme_override_font_sizes/font_size = 13
+text = "收集食物打开出口 · M静音 [ ]音量 N切歌"
 
-[node name="WinLabel" type="Label" parent="UI"]
+[node name="MuteLabel" type="Label" parent="UI"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -200.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = 32.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 12
+text = "BGM"
+horizontal_alignment = 2
+
+[node name="WinPanel" type="NinePatchRect" parent="UI"]
+visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -80.0
-offset_top = -24.0
-offset_right = 80.0
-offset_bottom = 24.0
+offset_left = -110.0
+offset_top = -70.0
+offset_right = 110.0
+offset_bottom = 70.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 28
+texture = ExtResource("6_panel")
+patch_margin_left = 6
+patch_margin_top = 6
+patch_margin_right = 6
+patch_margin_bottom = 6
+
+[node name="WinLabel" type="Label" parent="UI/WinPanel"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 16.0
+offset_right = 210.0
+offset_bottom = 56.0
+theme_override_font_sizes/font_size = 26
 text = "通关！"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="ReplayButton" type="Button" parent="UI/WinPanel"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 70.0
+offset_right = 180.0
+offset_bottom = 110.0
+theme_override_font_sizes/font_size = 16
+text = "再玩一次"
 
 [node name="Audio" type="Node" parent="."]
 

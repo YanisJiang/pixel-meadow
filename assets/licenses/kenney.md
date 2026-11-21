@@ -31,6 +31,12 @@
 - 仍保留在仓库中，当前玩法主循环已改用 Ninja Adventure 角色与食物
 - License 副本：`kenney_tiny-farm_License.txt`、`kenney_roguelike-characters_License.txt`
 
+### Pixel UI Pack
+
+- 路径：`assets/ui/kenney-pixel/panel.png`（及 button 备用）
+- 用途：HUD / 通关面板九宫格
+- License 副本：`kenney_pixel-ui-pack_License.txt`
+
 ## 未导入（仅本机有 zip）
 
-- Pixel UI Pack、Pixel Platformer Food Expansion — 暂未接入 HUD 九宫格
+- Pixel Platformer Food Expansion — 暂不使用（已有 Ninja 食物）
