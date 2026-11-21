@@ -5,8 +5,3 @@
 [node name="Main" type="Node"]
 
 [node name="Meadow" parent="." instance=ExtResource("1_meadow")]
-target = null
-map_size = null
-grass_atlas = null
-path_atlas = null
-bgm_volume_db = null
