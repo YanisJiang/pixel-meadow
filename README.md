@@ -12,9 +12,9 @@ Godot 4.4 顶视角像素小品：在草地里收集食物，打开出口通关�
 ## 怎么玩
 
 1. 运行项目（主场景为标题）
-2. **开始游戏（普通）** 收集 8 个，或 **挑战关** 收集 12 个
+2. **开始游戏（普通）** 收集 8 个；通关后解锁 **挑战关**（12 个）
 3. **WASD / 方向键 / 手柄** 移动
-4. 出口亮起后走进去通关；普通关通关后可进挑战关
+4. 出口亮起后走进去通关；标题会显示最佳用时
 
 ### 快捷键
 
@@ -26,9 +26,16 @@ Godot 4.4 顶视角像素小品：在草地里收集食物，打开出口通关�
 | N | 切换 Peaceful / Sunny |
 | R / Enter | 通关后再玩一次 |
 
-音频偏好会写入 `user://settings.cfg`。
+音频与进度写入 `user://settings.cfg`。
 
 标题页可打开 **致谢**。Web 导出时「退出」按钮会隐藏。
+
+## 导出 / 发给朋友
+
+- 检查清单：[`docs/export-checklist.md`](docs/export-checklist.md)
+- 本机导出记录：[`docs/export-notes.md`](docs/export-notes.md)
+- 分享短文案：[`docs/share-blurb.md`](docs/share-blurb.md)
+- 预设：`export_presets.cfg`（需先安装 Godot 4.4.1 Export Template）
 
 ## 工程结构（简）
 
@@ -45,7 +52,3 @@ Godot 4.4 顶视角像素小品：在草地里收集食物，打开出口通关�
 - [Pixel-boy / AAA — Ninja Adventure](https://pixel-boy.itch.io/ninja-adventure-asset-pack)（CC0）
 
 详见 `assets/licenses/`。
-
-## 导出提示
-
-见 `docs/export-checklist.md`。

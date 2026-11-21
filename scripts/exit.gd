@@ -15,9 +15,16 @@ func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 
 func unlock() -> void:
+	if _unlocked:
+		return
 	_unlocked = true
 	modulate = Color.WHITE
 	monitoring = true
+	var base := scale
+	scale = base * 0.85
+	var tw := create_tween()
+	tw.tween_property(self, "scale", base * 1.12, 0.12).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(self, "scale", base, 0.1)
 	for body in get_overlapping_bodies():
 		_try_activate(body)
 

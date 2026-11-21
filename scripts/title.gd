@@ -5,6 +5,7 @@ extends Control
 @onready var credits_button: Button = $Panel/CreditsButton
 @onready var quit_button: Button = $Panel/QuitButton
 @onready var title_label: Label = $Panel/TitleLabel
+@onready var subtitle: Label = $Panel/Subtitle
 @onready var preview: Sprite2D = $Preview/Sprite2D
 
 const MAIN_SCENE := "res://scenes/main.tscn"
@@ -21,6 +22,8 @@ func _ready() -> void:
 	quit_button.pressed.connect(_on_quit)
 	if OS.has_feature("web"):
 		quit_button.visible = false
+	_refresh_challenge_button()
+	_refresh_subtitle()
 	start_button.grab_focus()
 	_pulse_title()
 	_setup_preview()
@@ -46,11 +49,29 @@ func _setup_preview() -> void:
 	preview.region_rect = Rect2(0, 0, FRAME, FRAME)
 	preview.scale = Vector2(3, 3)
 
+func _refresh_challenge_button() -> void:
+	if Settings.challenge_unlocked:
+		challenge_button.disabled = false
+		challenge_button.text = "挑战关（12 收集）"
+	else:
+		challenge_button.disabled = true
+		challenge_button.text = "挑战关（先通普通关）"
+
+func _refresh_subtitle() -> void:
+	var parts: PackedStringArray = ["收集食物 · 打开出口 · 通关"]
+	if Settings.best_time_normal > 0.0:
+		parts.append("普通最佳 %.1fs" % Settings.best_time_normal)
+	if Settings.best_time_challenge > 0.0:
+		parts.append("挑战最佳 %.1fs" % Settings.best_time_challenge)
+	subtitle.text = " · ".join(parts)
+
 func _on_start() -> void:
 	Settings.selected_level = 1
 	get_tree().change_scene_to_file(MAIN_SCENE)
 
 func _on_challenge() -> void:
+	if not Settings.challenge_unlocked:
+		return
 	Settings.selected_level = 2
 	get_tree().change_scene_to_file(MAIN_SCENE)
 

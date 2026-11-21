@@ -41,6 +41,7 @@ var _count: int = 0
 var _won: bool = false
 var _level: int = 1
 var _bgm_pre_pause_db: float = -8.0
+var _start_msec: int = 0
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_PAUSABLE
@@ -63,9 +64,11 @@ func _ready() -> void:
 	pause_title_button.pressed.connect(_go_title)
 	_refresh_hud()
 	_refresh_hint()
+	_maybe_show_first_tip()
 	_refresh_mute_label()
 	exit.activated.connect(_on_exit_activated)
 	_play_bgm(BGM_SUNNY if Settings.sunny_track else BGM_PEACEFUL)
+	_start_msec = Time.get_ticks_msec()
 
 func _apply_level_config() -> void:
 	next_button.visible = false
@@ -220,6 +223,8 @@ func _on_exit_activated() -> void:
 		return
 	_won = true
 	_set_paused(false)
+	var seconds := (Time.get_ticks_msec() - _start_msec) / 1000.0
+	var improved := Settings.record_win(_level, seconds)
 	win_panel.visible = true
 	win_panel.scale = Vector2(0.85, 0.85)
 	win_panel.modulate.a = 0.0
@@ -227,15 +232,24 @@ func _on_exit_activated() -> void:
 	tw.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	tw.tween_property(win_panel, "modulate:a", 1.0, 0.2)
 	tw.parallel().tween_property(win_panel, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	var record_tag := " · 新纪录！" if improved else ""
 	if _level == 1:
-		win_label.text = "普通关通关！"
+		win_label.text = "普通关通关！%.1fs%s" % [seconds, record_tag]
 		next_button.visible = true
 		hint_label.text = "可挑战下一关，或回标题"
 	else:
-		win_label.text = "挑战通关！"
+		win_label.text = "挑战通关！%.1fs%s" % [seconds, record_tag]
 		next_button.visible = false
 		hint_label.text = "再玩一次或回标题"
 	_play_sfx(preload("res://assets/audio/sfx/success.wav"))
+
+func _maybe_show_first_tip() -> void:
+	if Settings.seen_tip or _level != 1:
+		return
+	hint_label.text = "收集食物 → 出口亮起 → 走进去"
+	Settings.seen_tip = true
+	Settings.save_to_disk()
+	get_tree().create_timer(4.0).timeout.connect(_refresh_hint)
 
 func _pulse_hud() -> void:
 	hud_panel.scale = Vector2.ONE
